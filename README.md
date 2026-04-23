@@ -76,8 +76,9 @@ Expected result: e2e scenarios for error format and concurrent activations pass.
 
 ```ts
 const response = await fetch('http://localhost:3000/promo-codes');
-const promoCodes = await response.json();
-console.log(Array.isArray(promoCodes)); // true
+const { data, meta } = await response.json();
+console.log(Array.isArray(data)); // true
+console.log(meta); // { count: number, take: number, skip: number }
 ```
 
 ## API
@@ -104,10 +105,12 @@ Successful response example:
 
 ```json
 {
-  "id": 1,
-  "promoCodeId": 1,
-  "email": "user@example.com",
-  "createdAt": "2026-04-22T10:00:00.000Z"
+  "data": {
+    "id": 1,
+    "promoCodeId": 1,
+    "email": "user@example.com",
+    "createdAt": "2026-04-22T10:00:00.000Z"
+  }
 }
 ```
 
@@ -128,8 +131,10 @@ All errors use a unified contract:
 
 ```json
 {
-  "message": "Promo code not found",
-  "code": "PROMO_NOT_FOUND"
+  "error": {
+    "code": "PROMO_NOT_FOUND",
+    "message": "Promo code not found"
+  }
 }
 ```
 

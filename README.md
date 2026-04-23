@@ -48,7 +48,15 @@ npx prisma migrate dev
 
 Expected result: the database schema is synchronized with `prisma/schema.prisma`.
 
-5. Start the application:
+5. Generate Prisma Client types:
+
+```bash
+npx prisma generate
+```
+
+Expected result: TypeScript types are generated in `node_modules/@prisma/client` based on `prisma/schema.prisma`.
+
+7. Start the application:
 
 ```bash
 npm run start:dev
@@ -56,7 +64,7 @@ npm run start:dev
 
 Expected result: the API is available at `http://localhost:3000`.
 
-6. Run unit/integration tests:
+8. Run unit/integration tests:
 
 ```bash
 npm test
@@ -64,13 +72,21 @@ npm test
 
 Expected result: all `*.spec.ts` tests pass.
 
-7. Run e2e tests:
+9. Run e2e tests:
 
 ```bash
 npm run test:e2e
 ```
 
 Expected result: e2e scenarios for error format and concurrent activations pass.
+
+## Swagger UI
+
+After starting the app, the interactive API documentation is available at:
+
+```
+http://localhost:3000/docs
+```
 
 ## Quick Smoke Check After Startup
 
@@ -83,14 +99,14 @@ console.log(meta); // { count: number, take: number, skip: number }
 
 ## API
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `POST` | `/promo-codes` | Create a promo code |
-| `GET` | `/promo-codes` | Get the list of promo codes |
-| `GET` | `/promo-codes/:id` | Get a promo code by `id` |
-| `PATCH` | `/promo-codes/:id` | Update a promo code |
-| `DELETE` | `/promo-codes/:id` | Delete a promo code |
-| `POST` | `/activations` | Activate a promo code by `code` and `email` |
+| Method   | Path               | Purpose                                     |
+|----------|--------------------|---------------------------------------------|
+| `POST`   | `/promo-codes`     | Create a promo code                         |
+| `GET`    | `/promo-codes`     | Get the list of promo codes                 |
+| `GET`    | `/promo-codes/:id` | Get a promo code by `id`                    |
+| `PATCH`  | `/promo-codes/:id` | Update a promo code                         |
+| `DELETE` | `/promo-codes/:id` | Delete a promo code                         |
+| `POST`   | `/activations`     | Activate a promo code by `code` and `email` |
 
 Activation request example:
 

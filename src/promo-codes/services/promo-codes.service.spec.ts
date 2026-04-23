@@ -143,5 +143,20 @@ describe('PromoCodesService', () => {
         message: 'Promo code with id 999 not found',
       });
     });
+
+    it('throws PROMO_CODE_HAS_ACTIVATIONS when promo has activations', async () => {
+      mockPrismaService.promoCode.findUnique.mockResolvedValue(existingPromo);
+      const relationError = new Prisma.PrismaClientKnownRequestError(
+        'Foreign key constraint violated',
+        { code: 'P2003', clientVersion: 'test' },
+      );
+      mockPrismaService.promoCode.delete.mockRejectedValue(relationError);
+
+      await expect(service.remove(1)).rejects.toMatchObject({
+        code: 'PROMO_CODE_HAS_ACTIVATIONS',
+        message:
+          'Promo code with id 1 cannot be deleted because it has activations',
+      });
+    });
   });
 });

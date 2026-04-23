@@ -189,6 +189,10 @@ export class PromoCodesController {
     description: 'Promo code not found',
     type: ApiErrorEnvelopeDto,
   })
+  @ApiConflictResponse({
+    description: 'Promo code has activations and cannot be deleted',
+    type: ApiErrorEnvelopeDto,
+  })
   async remove(
     @Param('id', ParseIntPipe) id: number,
   ): Promise<ApiResponseDto<PromoCodeResponseDto>> {

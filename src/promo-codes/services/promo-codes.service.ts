@@ -42,6 +42,19 @@ export class PromoCodesService {
 
   async remove(id: number) {
     await this.findOne(id);
-    return this.prisma.promoCode.delete({ where: { id } });
+    try {
+      return await this.prisma.promoCode.delete({ where: { id } });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2003'
+      ) {
+        throw new PromoCodeDomainError(
+          'PROMO_CODE_HAS_ACTIVATIONS',
+          `Promo code with id ${id} cannot be deleted because it has activations`,
+        );
+      }
+      throw error;
+    }
   }
 }
